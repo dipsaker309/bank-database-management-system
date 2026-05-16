@@ -1,17 +1,5 @@
-# Python
+.env
 .venv/
 __pycache__/
 *.pyc
-
-# Environment variables
-.env
-
-# Logs
 *.log
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# VS Code local settings
-.vscode/

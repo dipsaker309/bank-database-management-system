@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Transfer Funds</h1>
+<p class="subtitle">This form calls stored procedure <strong>sp_transfer_funds</strong></p>
+
+<form method="POST" class="form-card">
+    <label>Source Account ID</label>
+    <input type="number" name="source_account_id" required>
+
+    <label>Destination Account ID</label>
+    <input type="number" name="destination_account_id" required>
+
+    <label>Amount</label>
+    <input type="number" step="0.01" name="amount" required>
+
+    <label>Employee ID</label>
+    <input type="number" name="employee_id" required>
+
+    <label>Remarks</label>
+    <input type="text" name="remarks" value="Web transfer test">
+
+    <button type="submit">Transfer</button>
+</form>
+
+<div class="hint-box">
+    <p><strong>Demo suggestion:</strong></p>
+    <p>Source Account ID: 2, Destination Account ID: 1, Amount: 1000, Employee ID: 3</p>
+</div>
+
+{% endblock %}

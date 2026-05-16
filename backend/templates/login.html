@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="login-wrapper">
+    <form method="POST" class="form-card login-card">
+        <h1>Login</h1>
+        <p class="subtitle">Secure Bank DBMS web demo</p>
+
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+
+        <div class="hint-box">
+            <p><strong>Demo users:</strong></p>
+            <p>Teller: <code>teller_dhaka</code> / <code>teller123</code></p>
+            <p>Admin: <code>admin_user</code> / <code>admin123</code></p>
+            <p>Manager: <code>manager_dhaka</code> / <code>manager123</code></p>
+            <p>Auditor: <code>auditor_user</code> / <code>auditor123</code></p>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Loan Summary</h1>
+<p class="subtitle">Data loaded from <strong>vw_loan_summary</strong></p>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Loan ID</th>
+                <th>Customer Code</th>
+                <th>Customer</th>
+                <th>Loan Type</th>
+                <th>Principal</th>
+                <th>Total Paid</th>
+                <th>Outstanding</th>
+                <th>Status</th>
+                <th>Approved By</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.loan_id }}</td>
+                <td>{{ row.customer_code }}</td>
+                <td>{{ row.customer_name }}</td>
+                <td>{{ row.loan_type }}</td>
+                <td>{{ row.principal_amount }}</td>
+                <td>{{ row.total_paid }}</td>
+                <td>{{ row.outstanding_amount }}</td>
+                <td>{{ row.loan_status }}</td>
+                <td>{{ row.approved_by }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Fraud Alerts</h1>
+<p class="subtitle">Data loaded from <strong>vw_fraud_alert_report</strong></p>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Alert Type</th>
+                <th>Message</th>
+                <th>Risk</th>
+                <th>Status</th>
+                <th>Account</th>
+                <th>Customer</th>
+                <th>Transaction</th>
+                <th>Amount</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.fraud_alert_id }}</td>
+                <td>{{ row.alert_type }}</td>
+                <td>{{ row.alert_message }}</td>
+
+                <td>
+                    <span class="badge badge-{{ row.risk_level|lower }}">
+                        {{ row.risk_level }}
+                    </span>
+                </td>
+
+                <td>{{ row.alert_status }}</td>
+                <td>{{ row.account_number }}</td>
+                <td>{{ row.customer_name }}</td>
+                <td>{{ row.transaction_reference }}</td>
+                <td>{{ row.transaction_amount }}</td>
+                <td>{{ row.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

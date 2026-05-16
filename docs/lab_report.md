@@ -99,6 +99,13 @@ Sample data was inserted into branches, employees, customers, accounts, transact
 
 Basic test queries were created to verify customer-account relationships, branch summaries, user-role-permission mapping, transaction reports, loan reports, fraud alerts, and audit logs.
 
+
+## SQL Views
+
+SQL views were created to simplify reporting and improve data readability. Instead of repeatedly writing complex JOIN queries, views provide reusable virtual tables for customer profiles, account summaries, branch performance, transaction reports, loan summaries, fraud alerts, role-based permissions, account KYC risk, and employee activity.
+
+The views demonstrate important SQL concepts such as JOIN, LEFT JOIN, GROUP BY, COUNT, SUM, AVG, CASE expressions, and data abstraction.
+
 ---
 
 ## 11. Future Work

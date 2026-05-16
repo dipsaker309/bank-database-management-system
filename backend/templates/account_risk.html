@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Account KYC Risk Report</h1>
+<p class="subtitle">Data loaded from <strong>vw_account_kyc_risk_summary</strong></p>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Account No.</th>
+                <th>Customer Code</th>
+                <th>Customer</th>
+                <th>Account Type</th>
+                <th>Balance</th>
+                <th>Account Status</th>
+                <th>KYC Status</th>
+                <th>Risk Level</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.account_number }}</td>
+                <td>{{ row.customer_code }}</td>
+                <td>{{ row.customer_name }}</td>
+                <td>{{ row.account_type }}</td>
+                <td>{{ row.balance }}</td>
+                <td>{{ row.account_status }}</td>
+                <td>{{ row.kyc_status }}</td>
+
+                <td>
+                    <span class="badge badge-{{ row.account_risk_level|lower }}">
+                        {{ row.account_risk_level }}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

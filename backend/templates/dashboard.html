@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Secure Bank Database Management System</h1>
+    <p>
+        A DBMS-focused banking system demonstrating customers, accounts,
+        transactions, loans, RBAC, fraud alerts, audit trails, stored procedures,
+        triggers, views, and reports.
+    </p>
+</section>
+
+<h2>System Overview</h2>
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Customers</h3>
+        <p>{{ summary.customers }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Accounts</h3>
+        <p>{{ summary.accounts }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Transactions</h3>
+        <p>{{ summary.transactions }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Loans</h3>
+        <p>{{ summary.loans }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Fraud Alerts</h3>
+        <p>{{ summary.fraud_alerts }}</p>
+    </div>
+</div>
+
+<h2>Branch Performance</h2>
+<p class="subtitle">
+    Branch-wise customer count, employee count, accounts, transaction volume,
+    total balance, and outstanding loan position.
+</p>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Branch</th>
+                <th>City</th>
+                <th>Customers</th>
+                <th>Employees</th>
+                <th>Accounts</th>
+                <th>Total Balance</th>
+                <th>Transactions</th>
+                <th>Outstanding Loan</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in branches %}
+            <tr>
+                <td>{{ row.branch_name }}</td>
+                <td>{{ row.city }}</td>
+                <td>{{ row.total_customers }}</td>
+                <td>{{ row.total_employees }}</td>
+                <td>{{ row.total_accounts }}</td>
+                <td>{{ row.total_account_balance }}</td>
+                <td>{{ row.total_transactions }}</td>
+                <td>{{ row.total_outstanding_loan }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Transaction Report</h1>
+<p class="subtitle">Data loaded from <strong>vw_transaction_report</strong></p>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Type</th>
+                <th>Source Account</th>
+                <th>Destination Account</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Processed By</th>
+                <th>Date</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.transaction_reference }}</td>
+                <td>{{ row.transaction_type }}</td>
+                <td>{{ row.source_account_number }}</td>
+                <td>{{ row.destination_account_number }}</td>
+                <td>{{ row.amount }}</td>
+                <td>{{ row.transaction_status }}</td>
+                <td>{{ row.processed_by }}</td>
+                <td>{{ row.transaction_date }}</td>
+                <td>{{ row.remarks }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

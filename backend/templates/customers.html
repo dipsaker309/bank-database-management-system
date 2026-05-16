@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Customer Account Summary</h1>
+<p class="subtitle">Data loaded from <strong>vw_customer_account_summary</strong></p>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Customer Code</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Occupation</th>
+                <th>Branch</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>KYC</th>
+                <th>Account No.</th>
+                <th>Account Type</th>
+                <th>Balance</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.customer_code }}</td>
+                <td>{{ row.full_name }}</td>
+                <td>{{ row.gender }}</td>
+                <td>{{ row.occupation }}</td>
+                <td>{{ row.branch_name }}</td>
+                <td>{{ row.phone }}</td>
+                <td>{{ row.email }}</td>
+                <td>{{ row.kyc_status }}</td>
+                <td>{{ row.account_number }}</td>
+                <td>{{ row.account_type }}</td>
+                <td>{{ row.balance }}</td>
+                <td>{{ row.account_status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

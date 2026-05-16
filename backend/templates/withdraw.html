@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Withdraw Money</h1>
+<p class="subtitle">This form calls stored procedure <strong>sp_withdraw_money</strong></p>
+
+<form method="POST" class="form-card">
+    <label>Account ID</label>
+    <input type="number" name="account_id" required>
+
+    <label>Amount</label>
+    <input type="number" step="0.01" name="amount" required>
+
+    <label>Employee ID</label>
+    <input type="number" name="employee_id" required>
+
+    <label>Remarks</label>
+    <input type="text" name="remarks" value="Web withdrawal test">
+
+    <button type="submit">Withdraw</button>
+</form>
+
+<div class="hint-box">
+    <p><strong>Demo suggestion:</strong></p>
+    <p>Account ID: 1, Amount: 200, Employee ID: 3</p>
+</div>
+
+{% endblock %}
