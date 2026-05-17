@@ -1,45 +1,72 @@
 {% extends "base.html" %}
+{% block title %}Account Risk — Secure Bank DBMS{% endblock %}
 
 {% block content %}
 
-<h1>Account KYC Risk Report</h1>
-<p class="subtitle">Data loaded from <strong>vw_account_kyc_risk_summary</strong></p>
+<div class="page-header">
+    <h1>Account KYC Risk Report</h1>
+    <p class="subtitle">
+        Data from <strong>vw_account_kyc_risk_summary</strong>
+        &nbsp;—&nbsp; Sorted by risk level: High → Medium → Low
+    </p>
+</div>
 
 <div class="table-wrapper">
-    <table>
-        <thead>
-            <tr>
-                <th>Account No.</th>
-                <th>Customer Code</th>
-                <th>Customer</th>
-                <th>Account Type</th>
-                <th>Balance</th>
-                <th>Account Status</th>
-                <th>KYC Status</th>
-                <th>Risk Level</th>
-            </tr>
-        </thead>
+    <div class="table-scroll">
+        {% if rows %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Account No.</th>
+                    <th>Customer Code</th>
+                    <th>Customer Name</th>
+                    <th>Account Type</th>
+                    <th class="text-right">Balance</th>
+                    <th class="text-center">Account Status</th>
+                    <th class="text-center">KYC Status</th>
+                    <th class="text-center">Risk Level</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td class="mono">{{ row.account_number }}</td>
+                    <td class="mono">{{ row.customer_code }}</td>
+                    <td><strong>{{ row.customer_name }}</strong></td>
+                    <td>{{ row.account_type }}</td>
+                    <td class="text-right amount">{{ "{:,.2f}".format(row.balance | float) }}</td>
 
-        <tbody>
-            {% for row in rows %}
-            <tr>
-                <td>{{ row.account_number }}</td>
-                <td>{{ row.customer_code }}</td>
-                <td>{{ row.customer_name }}</td>
-                <td>{{ row.account_type }}</td>
-                <td>{{ row.balance }}</td>
-                <td>{{ row.account_status }}</td>
-                <td>{{ row.kyc_status }}</td>
+                    <!-- Account status badge -->
+                    <td class="text-center">
+                        {% set st = (row.account_status or '') | lower %}
+                        <span class="badge badge-{{ st }}">{{ row.account_status }}</span>
+                    </td>
 
-                <td>
-                    <span class="badge badge-{{ row.account_risk_level|lower }}">
-                        {{ row.account_risk_level }}
-                    </span>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+                    <!-- KYC badge -->
+                    <td class="text-center">
+                        {% set kyc = (row.kyc_status or '') | upper %}
+                        <span class="badge badge-{{ 'verified' if kyc == 'VERIFIED' else 'unverified' }}">
+                            {{ row.kyc_status }}
+                        </span>
+                    </td>
+
+                    <!-- Risk level badge -->
+                    <td class="text-center">
+                        {% set risk = (row.account_risk_level or '') | lower %}
+                        <span class="badge badge-{{ risk }}">{{ row.account_risk_level }}</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <span class="empty-icon">🛡️</span>
+            <h3>No risk data available</h3>
+            <p>Account risk assessments will appear here once accounts and KYC records exist in the system.</p>
+        </div>
+        {% endif %}
+    </div>
 </div>
 
 {% endblock %}

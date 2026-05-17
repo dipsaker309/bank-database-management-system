@@ -1,50 +1,76 @@
 {% extends "base.html" %}
+{% block title %}Fraud Alerts — Secure Bank DBMS{% endblock %}
 
 {% block content %}
 
-<h1>Fraud Alerts</h1>
-<p class="subtitle">Data loaded from <strong>vw_fraud_alert_report</strong></p>
+<div class="page-header">
+    <h1>Fraud Alerts</h1>
+    <p class="subtitle">
+        Data from <strong>vw_fraud_alert_report</strong>
+        &nbsp;—&nbsp; {{ rows | length }} alert(s) on record
+    </p>
+</div>
 
 <div class="table-wrapper">
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Alert Type</th>
-                <th>Message</th>
-                <th>Risk</th>
-                <th>Status</th>
-                <th>Account</th>
-                <th>Customer</th>
-                <th>Transaction</th>
-                <th>Amount</th>
-                <th>Created At</th>
-            </tr>
-        </thead>
+    <div class="table-scroll">
+        {% if rows %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Alert Type</th>
+                    <th>Message</th>
+                    <th class="text-center">Risk</th>
+                    <th class="text-center">Status</th>
+                    <th>Account</th>
+                    <th>Customer</th>
+                    <th>Transaction Ref.</th>
+                    <th class="text-right">Amount</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td class="mono">{{ row.fraud_alert_id }}</td>
+                    <td><strong>{{ row.alert_type }}</strong></td>
+                    <td style="font-size:13px; color: var(--text-muted);">{{ row.alert_message }}</td>
 
-        <tbody>
-            {% for row in rows %}
-            <tr>
-                <td>{{ row.fraud_alert_id }}</td>
-                <td>{{ row.alert_type }}</td>
-                <td>{{ row.alert_message }}</td>
+                    <!-- Risk level badge -->
+                    <td class="text-center">
+                        {% set risk = (row.risk_level or '') | lower %}
+                        <span class="badge badge-{{ risk }}">{{ row.risk_level }}</span>
+                    </td>
 
-                <td>
-                    <span class="badge badge-{{ row.risk_level|lower }}">
-                        {{ row.risk_level }}
-                    </span>
-                </td>
+                    <!-- Alert status badge -->
+                    <td class="text-center">
+                        {% set st = (row.alert_status or '') | lower %}
+                        <span class="badge badge-{{ st }}">{{ row.alert_status }}</span>
+                    </td>
 
-                <td>{{ row.alert_status }}</td>
-                <td>{{ row.account_number }}</td>
-                <td>{{ row.customer_name }}</td>
-                <td>{{ row.transaction_reference }}</td>
-                <td>{{ row.transaction_amount }}</td>
-                <td>{{ row.created_at }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+                    <td class="mono">{{ row.account_number or '—' }}</td>
+                    <td>{{ row.customer_name or '—' }}</td>
+                    <td class="mono" style="font-size:12px;">{{ row.transaction_reference or '—' }}</td>
+                    <td class="text-right amount">
+                        {% if row.transaction_amount %}
+                            {{ "{:,.2f}".format(row.transaction_amount | float) }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td class="mono" style="white-space:nowrap; font-size:13px;">{{ row.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <span class="empty-icon">✅</span>
+            <h3>No fraud alerts</h3>
+            <p>Great news — no fraud alerts have been triggered yet. Alerts appear automatically via database triggers on suspicious transactions.</p>
+        </div>
+        {% endif %}
+    </div>
 </div>
 
 {% endblock %}

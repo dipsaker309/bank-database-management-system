@@ -1,42 +1,63 @@
 {% extends "base.html" %}
+{% block title %}Transactions — Secure Bank DBMS{% endblock %}
 
 {% block content %}
 
-<h1>Transaction Report</h1>
-<p class="subtitle">Data loaded from <strong>vw_transaction_report</strong></p>
+<div class="page-header">
+    <h1>Transaction Report</h1>
+    <p class="subtitle">
+        Data from <strong>vw_transaction_report</strong>
+        &nbsp;—&nbsp; Latest 50 transactions, most recent first
+    </p>
+</div>
 
 <div class="table-wrapper">
-    <table>
-        <thead>
-            <tr>
-                <th>Reference</th>
-                <th>Type</th>
-                <th>Source Account</th>
-                <th>Destination Account</th>
-                <th>Amount</th>
-                <th>Status</th>
-                <th>Processed By</th>
-                <th>Date</th>
-                <th>Remarks</th>
-            </tr>
-        </thead>
+    <div class="table-scroll">
+        {% if rows %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Type</th>
+                    <th>Source Account</th>
+                    <th>Destination Account</th>
+                    <th class="text-right">Amount</th>
+                    <th class="text-center">Status</th>
+                    <th>Processed By</th>
+                    <th>Date</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td class="mono">{{ row.transaction_reference }}</td>
+                    <td>{{ row.transaction_type }}</td>
+                    <td class="mono">{{ row.source_account_number or '—' }}</td>
+                    <td class="mono">{{ row.destination_account_number or '—' }}</td>
+                    <td class="text-right amount">{{ "{:,.2f}".format(row.amount | float) }}</td>
 
-        <tbody>
-            {% for row in rows %}
-            <tr>
-                <td>{{ row.transaction_reference }}</td>
-                <td>{{ row.transaction_type }}</td>
-                <td>{{ row.source_account_number }}</td>
-                <td>{{ row.destination_account_number }}</td>
-                <td>{{ row.amount }}</td>
-                <td>{{ row.transaction_status }}</td>
-                <td>{{ row.processed_by }}</td>
-                <td>{{ row.transaction_date }}</td>
-                <td>{{ row.remarks }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+                    <!-- Status badge -->
+                    <td class="text-center">
+                        {% set st = (row.transaction_status or '') | lower %}
+                        <span class="badge badge-{{ st }}">{{ row.transaction_status }}</span>
+                    </td>
+
+                    <td>{{ row.processed_by }}</td>
+                    <td class="mono" style="white-space:nowrap;">{{ row.transaction_date }}</td>
+                    <td style="color: var(--text-muted); font-size:13px;">{{ row.remarks or '—' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <span class="empty-icon">💸</span>
+            <h3>No transactions found</h3>
+            <p>Transaction records will appear here once deposits, withdrawals, or transfers are made.</p>
+        </div>
+        {% endif %}
+    </div>
 </div>
 
 {% endblock %}

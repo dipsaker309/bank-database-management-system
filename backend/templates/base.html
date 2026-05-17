@@ -2,55 +2,68 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Secure Bank DBMS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Secure Bank DBMS{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
+<!-- ===== Navbar ===== -->
 <nav class="navbar">
-    <div class="brand">Secure Bank DBMS</div>
+    <div class="brand">
+        <div class="brand-icon">🏦</div>
+        Secure Bank DBMS
+    </div>
 
     <div class="nav-links">
         {% if current_username %}
-            <a href="{{ url_for('dashboard') }}">Dashboard</a>
-            <a href="{{ url_for('customers') }}">Customers</a>
-            <a href="{{ url_for('transactions') }}">Transactions</a>
-            <a href="{{ url_for('fraud_alerts') }}">Fraud Alerts</a>
-            <a href="{{ url_for('loans') }}">Loans</a>
-            <a href="{{ url_for('account_risk') }}">Account Risk</a>
-            <a href="{{ url_for('deposit') }}">Deposit</a>
-            <a href="{{ url_for('withdraw') }}">Withdraw</a>
-            <a href="{{ url_for('transfer') }}">Transfer</a>
-            <a href="{{ url_for('logout') }}">Logout</a>
+            {# Determine active page for highlighting #}
+            {% set path = request.path %}
+
+            <a href="{{ url_for('dashboard') }}"     class="{{ 'active' if path == '/' }}">Dashboard</a>
+            <a href="{{ url_for('customers') }}"     class="{{ 'active' if '/customers' in path }}">Customers</a>
+            <a href="{{ url_for('transactions') }}"  class="{{ 'active' if '/transactions' in path }}">Transactions</a>
+            <a href="{{ url_for('fraud_alerts') }}"  class="{{ 'active' if '/fraud-alerts' in path }}">Fraud Alerts</a>
+            <a href="{{ url_for('loans') }}"         class="{{ 'active' if '/loans' in path }}">Loans</a>
+            <a href="{{ url_for('account_risk') }}"  class="{{ 'active' if '/account-risk' in path }}">Account Risk</a>
+            <a href="{{ url_for('deposit') }}"       class="{{ 'active' if '/deposit' in path }}">Deposit</a>
+            <a href="{{ url_for('withdraw') }}"      class="{{ 'active' if '/withdraw' in path }}">Withdraw</a>
+            <a href="{{ url_for('transfer') }}"      class="{{ 'active' if '/transfer' in path }}">Transfer</a>
+            <a href="{{ url_for('logout') }}" class="nav-logout">↩ Logout</a>
         {% else %}
             <a href="{{ url_for('login') }}">Login</a>
         {% endif %}
     </div>
 </nav>
 
+<!-- ===== Page Content ===== -->
 <main class="container">
 
+    <!-- Logged-in user bar -->
     {% if current_username %}
         <div class="user-bar">
+            <span>👤</span>
             Logged in as <strong>{{ current_username }}</strong>
             {% if current_roles %}
-                | Role:
-                <strong>{{ current_roles | join(", ") }}</strong>
+                &nbsp;|&nbsp;
+                {% for role in current_roles %}
+                    <span class="role-badge">{{ role }}</span>
+                {% endfor %}
             {% endif %}
         </div>
     {% endif %}
 
+    <!-- Flash messages -->
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
             {% for category, message in messages %}
-                <div class="alert alert-{{ category }}">
-                    {{ message }}
-                </div>
+                <div class="alert alert-{{ category }}">{{ message }}</div>
             {% endfor %}
         {% endif %}
     {% endwith %}
 
+    <!-- Page block -->
     {% block content %}{% endblock %}
 
 </main>

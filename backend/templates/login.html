@@ -1,28 +1,61 @@
 {% extends "base.html" %}
+{% block title %}Login — Secure Bank DBMS{% endblock %}
 
 {% block content %}
 
-<div class="login-wrapper">
-    <form method="POST" class="form-card login-card">
-        <h1>Login</h1>
-        <p class="subtitle">Secure Bank DBMS web demo</p>
+<div class="login-page">
+    <div class="login-card">
 
-        <label>Username</label>
-        <input type="text" name="username" required>
+        <!-- Logo / Branding -->
+        <div class="login-logo">
+            <div class="login-logo-icon">🏦</div>
+            <h1>Secure Bank DBMS</h1>
+            <p>Banking Database Management System</p>
+        </div>
 
-        <label>Password</label>
-        <input type="password" name="password" required>
+        <div class="login-divider"></div>
 
-        <button type="submit">Login</button>
+        <!-- Login Form -->
+        <form method="POST">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                    autocomplete="username"
+                >
+            </div>
 
-        <div class="hint-box">
-            <p><strong>Demo users:</strong></p>
-            <p>Teller: <code>teller_dhaka</code> / <code>teller123</code></p>
-            <p>Admin: <code>admin_user</code> / <code>admin123</code></p>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button type="submit" style="width:100%; margin-top:20px;">
+                🔐 &nbsp;Sign In
+            </button>
+        </form>
+
+        <!-- Demo credentials hint -->
+        <div class="hint-box" style="margin-top:24px; max-width:100%;">
+            <p><strong>Demo Credentials</strong></p>
+            <p>Teller: &nbsp;<code>teller_dhaka</code> / <code>teller123</code></p>
+            <p>Admin: &nbsp;<code>admin_user</code> / <code>admin123</code></p>
             <p>Manager: <code>manager_dhaka</code> / <code>manager123</code></p>
             <p>Auditor: <code>auditor_user</code> / <code>auditor123</code></p>
         </div>
-    </form>
+
+    </div>
 </div>
 
 {% endblock %}

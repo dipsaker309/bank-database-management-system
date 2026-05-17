@@ -1,409 +1,827 @@
+/* ============================================================
+   Secure Bank DBMS — style.css
+   Banking-grade UI: navy + white + teal accent
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 :root {
-    --primary: #0f172a;
-    --primary-light: #1e293b;
-    --accent: #0f766e;
-    --accent-light: #ccfbf1;
-    --gold: #d97706;
-    --background: #eef2f7;
-    --surface: #ffffff;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --border: #d1d5db;
-    --danger-bg: #fee2e2;
-    --danger-text: #991b1b;
-    --success-bg: #dcfce7;
-    --success-text: #166534;
-    --warning-bg: #fef3c7;
-    --warning-text: #92400e;
+    /* Core palette */
+    --navy:        #0b1437;
+    --navy-mid:    #162050;
+    --navy-light:  #1e3a8a;
+    --teal:        #0d9488;
+    --teal-light:  #ccfbf1;
+    --gold:        #b45309;
+    --gold-light:  #fef3c7;
+
+    /* Surfaces */
+    --bg:          #f0f4f8;
+    --surface:     #ffffff;
+    --surface-2:   #f8fafc;
+    --border:      #e2e8f0;
+    --border-dark: #cbd5e1;
+
+    /* Text */
+    --text:        #0f172a;
+    --text-mid:    #334155;
+    --text-muted:  #64748b;
+
+    /* Status */
+    --success-bg:  #dcfce7;
+    --success:     #15803d;
+    --danger-bg:   #fee2e2;
+    --danger:      #b91c1c;
+    --warning-bg:  #fef3c7;
+    --warning:     #92400e;
+    --info-bg:     #dbeafe;
+    --info:        #1e40af;
+
+    /* Shadows */
+    --shadow-sm:   0 1px 3px rgba(11,20,55,0.08), 0 1px 2px rgba(11,20,55,0.04);
+    --shadow-md:   0 4px 12px rgba(11,20,55,0.10), 0 2px 4px rgba(11,20,55,0.06);
+    --shadow-lg:   0 10px 28px rgba(11,20,55,0.14), 0 4px 8px rgba(11,20,55,0.08);
+
+    /* Radius */
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 16px;
+    --r-xl: 22px;
 }
+
+/* ============================================================
+   Base
+============================================================ */
+
+html { scroll-behavior: smooth; }
 
 body {
-    margin: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: linear-gradient(135deg, #eef2f7 0%, #f8fafc 45%, #e0f2fe 100%);
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
     color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
 }
 
-/* =========================
+/* ============================================================
    Navbar
-========================= */
+============================================================ */
 
 .navbar {
-    background: linear-gradient(90deg, #0f172a, #1e3a8a, #0f766e);
-    color: white;
-    padding: 16px 28px;
+    background: var(--navy);
+    color: #fff;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.25);
+    justify-content: space-between;
+    padding: 0 28px;
+    height: 62px;
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 200;
+    box-shadow: 0 2px 12px rgba(11,20,55,0.35);
+    gap: 16px;
+}
+
+/* Gold left accent line */
+.navbar::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, #f59e0b, #d97706);
 }
 
 .brand {
-    font-size: 22px;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
     font-weight: 700;
+    color: #fff;
     letter-spacing: 0.3px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
 }
 
-.brand::before {
-    content: "🏦 ";
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, var(--teal), var(--navy-light));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
 }
 
 .nav-links {
     display: flex;
+    align-items: center;
+    gap: 2px;
     flex-wrap: wrap;
-    gap: 10px;
 }
 
 .nav-links a {
-    color: #f8fafc;
+    color: #94a3b8;
     text-decoration: none;
-    font-size: 14px;
-    padding: 8px 10px;
-    border-radius: 6px;
-    transition: 0.2s ease;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 6px 11px;
+    border-radius: var(--r-sm);
+    transition: all 0.18s ease;
+    white-space: nowrap;
 }
 
 .nav-links a:hover {
-    background: rgba(255, 255, 255, 0.15);
-    text-decoration: none;
+    color: #fff;
+    background: rgba(255,255,255,0.10);
 }
 
-/* =========================
-   Main Layout
-========================= */
+.nav-links a.active {
+    color: #fff;
+    background: rgba(13,148,136,0.28);
+}
+
+/* Logout link distinct */
+.nav-links a.nav-logout {
+    color: #fca5a5;
+    margin-left: 6px;
+    border: 1px solid rgba(252,165,165,0.25);
+}
+.nav-links a.nav-logout:hover {
+    background: rgba(185,28,28,0.25);
+    color: #fecaca;
+    border-color: rgba(252,165,165,0.5);
+}
+
+/* ============================================================
+   Page Container
+============================================================ */
 
 .container {
-    width: min(1400px, 96%);
+    width: min(1360px, 96%);
     margin: 0 auto;
-    padding: 28px 0 40px;
+    padding: 30px 0 50px;
 }
 
-h1 {
-    margin: 0 0 6px;
-    font-size: 30px;
-    color: #0f172a;
-}
-
-h2 {
-    margin-top: 34px;
-    color: #0f172a;
-    border-left: 5px solid var(--accent);
-    padding-left: 10px;
-}
-
-.subtitle {
-    color: var(--muted);
-    margin: 0 0 24px;
-    font-size: 15px;
-}
-
-/* =========================
-   Logged-in User Bar
-========================= */
+/* ============================================================
+   User Bar
+============================================================ */
 
 .user-bar {
-    background: #ffffff;
-    border-left: 5px solid var(--accent);
-    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    padding: 10px 16px;
+    border-radius: var(--r-md);
     margin-bottom: 22px;
-    border-radius: 10px;
-    color: #1f2937;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+    font-size: 13.5px;
+    color: var(--text-mid);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-/* =========================
+.user-bar strong { color: var(--navy); }
+
+.role-badge {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+}
+
+/* ============================================================
+   Flash Messages
+============================================================ */
+
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--r-md);
+    margin-bottom: 18px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid transparent;
+}
+
+.alert::before { font-size: 16px; }
+
+.alert-success {
+    background: var(--success-bg);
+    color: var(--success);
+    border-color: #bbf7d0;
+}
+.alert-success::before { content: '✓'; }
+
+.alert-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-color: #fecaca;
+}
+.alert-danger::before { content: '✕'; }
+
+.alert-warning {
+    background: var(--warning-bg);
+    color: var(--warning);
+    border-color: #fde68a;
+}
+.alert-warning::before { content: '⚠'; }
+
+/* ============================================================
+   Page Header
+============================================================ */
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+}
+
+.page-header .subtitle {
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.page-header .subtitle strong {
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    color: var(--teal);
+    background: var(--teal-light);
+    padding: 1px 7px;
+    border-radius: 4px;
+}
+
+/* ============================================================
    Dashboard Hero
-========================= */
+============================================================ */
 
 .hero {
-    background: linear-gradient(135deg, #0f172a, #1e3a8a, #0f766e);
-    color: white;
-    padding: 28px;
-    border-radius: 18px;
-    margin-bottom: 26px;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #0c3154 100%);
+    color: #fff;
+    padding: 32px 36px;
+    border-radius: var(--r-xl);
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
 }
 
+/* Decorative geometric shapes */
+.hero::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(13,148,136,0.12);
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -60px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(245,158,11,0.07);
+}
+
+.hero-inner { position: relative; z-index: 1; }
+
 .hero h1 {
-    color: white;
-    font-size: 34px;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
 }
 
 .hero p {
-    margin: 8px 0 0;
-    color: #dbeafe;
-    line-height: 1.6;
+    color: #93c5fd;
+    font-size: 14.5px;
+    max-width: 640px;
+    line-height: 1.7;
 }
 
-/* =========================
-   Cards
-========================= */
+.hero-meta {
+    margin-top: 18px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.hero-tag {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+}
+
+/* ============================================================
+   Summary Cards
+============================================================ */
 
 .cards {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 18px;
+    gap: 16px;
     margin-bottom: 32px;
 }
 
 .card {
     background: var(--surface);
-    padding: 20px;
-    border-radius: 16px;
-    border: 1px solid rgba(209, 213, 219, 0.75);
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 20px 20px 18px;
+    box-shadow: var(--shadow-md);
     position: relative;
     overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Colored top stripe per card */
+.card:nth-child(1)::before { background: linear-gradient(90deg, var(--teal), #06b6d4); }
+.card:nth-child(2)::before { background: linear-gradient(90deg, #1d4ed8, #7c3aed); }
+.card:nth-child(3)::before { background: linear-gradient(90deg, #d97706, #f59e0b); }
+.card:nth-child(4)::before { background: linear-gradient(90deg, #16a34a, #22c55e); }
+.card:nth-child(5)::before { background: linear-gradient(90deg, #b91c1c, #ef4444); }
+
 .card::before {
-    content: "";
+    content: '';
     position: absolute;
-    height: 5px;
-    width: 100%;
-    background: linear-gradient(90deg, var(--accent), #1d4ed8);
-    top: 0;
-    left: 0;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+}
+
+.card-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+    display: block;
 }
 
 .card h3 {
-    margin: 0;
-    font-size: 14px;
-    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
 }
 
 .card p {
-    font-size: 30px;
+    font-size: 34px;
     font-weight: 800;
-    margin: 14px 0 0;
-    color: #0f172a;
+    color: var(--navy);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
 }
 
-/* =========================
+/* ============================================================
+   Section Header (h2)
+============================================================ */
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 32px 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 22px;
+    background: var(--teal);
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-bottom: 16px;
+}
+
+/* ============================================================
    Tables
-========================= */
+============================================================ */
 
 .table-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+/* Horizontal scroll on small screens */
+.table-scroll {
     overflow-x: auto;
-    background: white;
-    border-radius: 14px;
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
-    border: 1px solid rgba(209, 213, 219, 0.8);
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    background: white;
-    min-width: 900px;
+    font-size: 13.5px;
+    min-width: 800px;
 }
 
-th,
-td {
-    border-bottom: 1px solid #e5e7eb;
-    padding: 13px 12px;
-    font-size: 14px;
-    text-align: left;
-    vertical-align: top;
+thead tr {
+    background: var(--navy);
 }
 
 th {
-    background: #0f172a;
-    color: white;
+    color: #e2e8f0;
     font-weight: 600;
-    position: sticky;
-    top: 0;
-    z-index: 1;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 13px 14px;
+    text-align: left;
+    white-space: nowrap;
 }
 
-tr:nth-child(even) {
-    background: #f8fafc;
-}
-
-tr:hover {
-    background: #ecfdf5;
-}
+th:first-child { padding-left: 20px; }
+td:first-child { padding-left: 20px; }
 
 td {
-    color: #374151;
+    padding: 12px 14px;
+    color: var(--text-mid);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
 }
 
-/* =========================
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--surface-2);
+}
+
+tbody tr:hover {
+    background: #ecfdf5;
+    transition: background 0.15s ease;
+}
+
+/* Mono font for codes, numbers, references */
+.mono {
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    color: var(--navy);
+}
+
+.amount {
+    font-family: 'DM Mono', monospace;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+/* ============================================================
+   Badges
+============================================================ */
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+/* Risk / generic severity */
+.badge-high   { background: var(--danger-bg);  color: var(--danger);  }
+.badge-medium { background: var(--warning-bg); color: var(--warning); }
+.badge-low    { background: var(--success-bg); color: var(--success); }
+
+/* Account / loan status */
+.badge-active      { background: var(--success-bg); color: var(--success); }
+.badge-inactive    { background: #f1f5f9;            color: var(--text-muted); }
+.badge-closed      { background: #f1f5f9;            color: var(--text-muted); }
+.badge-suspended   { background: var(--danger-bg);  color: var(--danger); }
+.badge-open        { background: var(--info-bg);     color: var(--info); }
+.badge-resolved    { background: var(--success-bg); color: var(--success); }
+.badge-pending     { background: var(--warning-bg); color: var(--warning); }
+.badge-approved    { background: var(--success-bg); color: var(--success); }
+.badge-rejected    { background: var(--danger-bg);  color: var(--danger); }
+.badge-completed   { background: var(--success-bg); color: var(--success); }
+.badge-failed      { background: var(--danger-bg);  color: var(--danger); }
+.badge-reversed    { background: var(--warning-bg); color: var(--warning); }
+
+/* KYC */
+.badge-verified    { background: var(--success-bg); color: var(--success); }
+.badge-unverified  { background: var(--warning-bg); color: var(--warning); }
+
+/* ============================================================
+   Empty State
+============================================================ */
+
+.empty-state {
+    text-align: center;
+    padding: 56px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state .empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 17px;
+    color: var(--text-mid);
+    margin-bottom: 6px;
+}
+
+.empty-state p {
+    font-size: 14px;
+}
+
+/* ============================================================
    Forms
-========================= */
+============================================================ */
 
 .form-card {
-    background: white;
-    max-width: 540px;
-    padding: 26px;
-    border-radius: 16px;
-    border: 1px solid rgba(209, 213, 219, 0.8);
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 30px 32px;
+    max-width: 520px;
+    box-shadow: var(--shadow-lg);
+}
+
+.form-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 4px;
+}
+
+.form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 4px;
+}
+
+.form-subtitle {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-subtitle strong {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--teal);
+    background: var(--teal-light);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.form-group {
+    margin-bottom: 18px;
 }
 
 label {
     display: block;
-    margin-top: 15px;
+    font-size: 13px;
     font-weight: 700;
-    color: #374151;
+    color: var(--text-mid);
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
 }
 
-input {
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+select,
+textarea {
     width: 100%;
-    padding: 12px;
-    margin-top: 7px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    padding: 11px 13px;
+    border: 1.5px solid var(--border-dark);
+    border-radius: var(--r-md);
+    font-family: 'DM Sans', sans-serif;
     font-size: 14px;
-    background: #f8fafc;
-}
-
-input:focus {
+    color: var(--text);
+    background: var(--surface-2);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
-    background: white;
 }
 
-button {
-    margin-top: 22px;
-    padding: 13px 20px;
-    background: linear-gradient(90deg, #0f766e, #1d4ed8);
-    color: white;
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--teal);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(13,148,136,0.15);
+}
+
+input::placeholder { color: #94a3b8; }
+
+/* Numeric inputs monospace */
+input[type="number"] {
+    font-family: 'DM Mono', monospace;
+}
+
+button[type="submit"],
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--teal), var(--navy-light));
+    color: #fff;
     border: none;
-    border-radius: 9px;
-    cursor: pointer;
+    border-radius: var(--r-md);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
     font-weight: 700;
-    font-size: 15px;
-    transition: 0.2s ease;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 6px;
+    letter-spacing: 0.2px;
+    text-decoration: none;
 }
 
-button:hover {
+button[type="submit"]:hover,
+.btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 15px rgba(15, 118, 110, 0.25);
+    box-shadow: 0 6px 18px rgba(13,148,136,0.30);
+    filter: brightness(1.06);
 }
 
-/* =========================
-   Alerts / Badges
-========================= */
-
-.alert {
-    padding: 13px 15px;
-    border-radius: 10px;
-    margin-bottom: 18px;
-    font-weight: 600;
+button[type="submit"]:active,
+.btn:active {
+    transform: translateY(0);
 }
 
-.alert-success {
-    background: var(--success-bg);
-    color: var(--success-text);
-    border-left: 5px solid #16a34a;
-}
-
-.alert-danger {
-    background: var(--danger-bg);
-    color: var(--danger-text);
-    border-left: 5px solid #dc2626;
-}
-
-.badge {
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-}
-
-.badge-high {
-    background: var(--danger-bg);
-    color: var(--danger-text);
-}
-
-.badge-medium {
-    background: var(--warning-bg);
-    color: var(--warning-text);
-}
-
-.badge-low {
-    background: var(--success-bg);
-    color: var(--success-text);
-}
-
-/* =========================
-   Hints / Login
-========================= */
+/* ============================================================
+   Hint Box (demo info)
+============================================================ */
 
 .hint-box {
-    background: #eff6ff;
-    border-left: 5px solid #2563eb;
-    margin-top: 20px;
-    padding: 15px;
-    max-width: 540px;
-    border-radius: 10px;
-    color: #1e3a8a;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 4px solid #0ea5e9;
+    border-radius: var(--r-md);
+    padding: 14px 16px;
+    margin-top: 22px;
+    max-width: 520px;
+    font-size: 13.5px;
+    color: #075985;
 }
 
-.login-wrapper {
+.hint-box p { margin-bottom: 4px; }
+.hint-box p:last-child { margin-bottom: 0; }
+.hint-box strong { color: #0c4a6e; }
+
+code {
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    background: #e0f2fe;
+    color: #075985;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   Login Page
+============================================================ */
+
+.login-page {
+    min-height: calc(100vh - 62px);
     display: flex;
+    align-items: center;
     justify-content: center;
-    margin-top: 50px;
+    padding: 40px 16px;
 }
 
 .login-card {
-    width: 430px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 40px 38px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: var(--shadow-lg);
 }
 
-.login-card h1 {
+.login-logo {
     text-align: center;
+    margin-bottom: 28px;
 }
 
-.login-card .subtitle {
-    text-align: center;
+.login-logo-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-md);
 }
 
-code {
-    background: #e5e7eb;
-    padding: 2px 6px;
-    border-radius: 5px;
-    color: #0f172a;
+.login-logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 4px;
 }
 
-/* =========================
+.login-logo p {
+    color: var(--text-muted);
+    font-size: 13.5px;
+}
+
+.login-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 22px 0;
+}
+
+/* ============================================================
+   Branch Table — money columns right-aligned
+============================================================ */
+
+.text-right { text-align: right !important; }
+.text-center { text-align: center !important; }
+
+/* ============================================================
    Responsive
-========================= */
+============================================================ */
 
 @media (max-width: 1100px) {
-    .cards {
-        grid-template-columns: repeat(3, 1fr);
-    }
+    .cards { grid-template-columns: repeat(3, 1fr); }
 
     .navbar {
+        height: auto;
+        padding: 14px 18px;
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
     }
+
+    .nav-links { gap: 4px; }
 }
 
 @media (max-width: 700px) {
-    .cards {
-        grid-template-columns: repeat(1, 1fr);
-    }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 22px 20px; }
+    .hero h1 { font-size: 22px; }
+    .form-card { padding: 22px 18px; }
+    .login-card { padding: 28px 20px; }
+    .container { width: 100%; padding: 18px 14px 40px; }
+}
 
-    h1 {
-        font-size: 26px;
-    }
-
-    .hero h1 {
-        font-size: 28px;
-    }
+@media (max-width: 420px) {
+    .cards { grid-template-columns: 1fr; }
 }

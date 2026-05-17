@@ -1,81 +1,108 @@
 {% extends "base.html" %}
+{% block title %}Dashboard — Secure Bank DBMS{% endblock %}
 
 {% block content %}
 
+<!-- Hero Banner -->
 <section class="hero">
-    <h1>Secure Bank Database Management System</h1>
-    <p>
-        A DBMS-focused banking system demonstrating customers, accounts,
-        transactions, loans, RBAC, fraud alerts, audit trails, stored procedures,
-        triggers, views, and reports.
-    </p>
+    <div class="hero-inner">
+        <h1>Secure Bank DBMS</h1>
+        <p>
+            A database-first banking system demonstrating customers, accounts, transactions,
+            loans, RBAC, fraud alerts, audit trails, stored procedures, triggers, views, and reports.
+        </p>
+        <div class="hero-meta">
+            <span class="hero-tag">📋 Stored Procedures</span>
+            <span class="hero-tag">🔐 RBAC</span>
+            <span class="hero-tag">📊 Views & Reports</span>
+            <span class="hero-tag">⚙️ Triggers</span>
+            <span class="hero-tag">🔎 Fraud Detection</span>
+        </div>
+    </div>
 </section>
 
+<!-- Summary Cards -->
 <h2>System Overview</h2>
+<p class="section-subtitle">Live counts pulled directly from the database.</p>
 
 <div class="cards">
     <div class="card">
+        <span class="card-icon">👥</span>
         <h3>Total Customers</h3>
         <p>{{ summary.customers }}</p>
     </div>
 
     <div class="card">
+        <span class="card-icon">🏦</span>
         <h3>Total Accounts</h3>
         <p>{{ summary.accounts }}</p>
     </div>
 
     <div class="card">
-        <h3>Total Transactions</h3>
+        <span class="card-icon">💸</span>
+        <h3>Transactions</h3>
         <p>{{ summary.transactions }}</p>
     </div>
 
     <div class="card">
-        <h3>Total Loans</h3>
+        <span class="card-icon">📋</span>
+        <h3>Active Loans</h3>
         <p>{{ summary.loans }}</p>
     </div>
 
     <div class="card">
+        <span class="card-icon">🚨</span>
         <h3>Fraud Alerts</h3>
         <p>{{ summary.fraud_alerts }}</p>
     </div>
 </div>
 
+<!-- Branch Performance Table -->
 <h2>Branch Performance</h2>
-<p class="subtitle">
-    Branch-wise customer count, employee count, accounts, transaction volume,
-    total balance, and outstanding loan position.
+<p class="section-subtitle">
+    Branch-wise breakdown of customers, employees, accounts, balance, transactions,
+    and outstanding loans — sourced from <strong style="font-family:monospace; font-size:12.5px; color:#0d9488; background:#ccfbf1; padding:1px 6px; border-radius:4px;">vw_branch_performance</strong>.
 </p>
 
 <div class="table-wrapper">
-    <table>
-        <thead>
-            <tr>
-                <th>Branch</th>
-                <th>City</th>
-                <th>Customers</th>
-                <th>Employees</th>
-                <th>Accounts</th>
-                <th>Total Balance</th>
-                <th>Transactions</th>
-                <th>Outstanding Loan</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            {% for row in branches %}
-            <tr>
-                <td>{{ row.branch_name }}</td>
-                <td>{{ row.city }}</td>
-                <td>{{ row.total_customers }}</td>
-                <td>{{ row.total_employees }}</td>
-                <td>{{ row.total_accounts }}</td>
-                <td>{{ row.total_account_balance }}</td>
-                <td>{{ row.total_transactions }}</td>
-                <td>{{ row.total_outstanding_loan }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="table-scroll">
+        {% if branches %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Branch</th>
+                    <th>City</th>
+                    <th class="text-right">Customers</th>
+                    <th class="text-right">Employees</th>
+                    <th class="text-right">Accounts</th>
+                    <th class="text-right">Total Balance</th>
+                    <th class="text-right">Transactions</th>
+                    <th class="text-right">Outstanding Loan</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in branches %}
+                <tr>
+                    <td><strong>{{ row.branch_name }}</strong></td>
+                    <td>{{ row.city }}</td>
+                    <td class="text-right">{{ row.total_customers }}</td>
+                    <td class="text-right">{{ row.total_employees }}</td>
+                    <td class="text-right">{{ row.total_accounts }}</td>
+                    <td class="text-right amount">{{ "{:,.2f}".format(row.total_account_balance | float) }}</td>
+                    <td class="text-right">{{ row.total_transactions }}</td>
+                    <td class="text-right amount">{{ "{:,.2f}".format(row.total_outstanding_loan | float) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <span class="empty-icon">🏢</span>
+            <h3>No branch data available</h3>
+            <p>Branch performance data will appear here once records exist in the database.</p>
+        </div>
+        {% endif %}
+    </div>
 </div>
 
 {% endblock %}

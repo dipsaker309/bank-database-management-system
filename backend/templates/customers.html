@@ -1,48 +1,76 @@
 {% extends "base.html" %}
+{% block title %}Customers — Secure Bank DBMS{% endblock %}
 
 {% block content %}
 
-<h1>Customer Account Summary</h1>
-<p class="subtitle">Data loaded from <strong>vw_customer_account_summary</strong></p>
+<div class="page-header">
+    <h1>Customer Account Summary</h1>
+    <p class="subtitle">
+        Data from <strong>vw_customer_account_summary</strong>
+        &nbsp;—&nbsp; {{ rows | length }} record(s) found
+    </p>
+</div>
 
 <div class="table-wrapper">
-    <table>
-        <thead>
-            <tr>
-                <th>Customer Code</th>
-                <th>Name</th>
-                <th>Gender</th>
-                <th>Occupation</th>
-                <th>Branch</th>
-                <th>Phone</th>
-                <th>Email</th>
-                <th>KYC</th>
-                <th>Account No.</th>
-                <th>Account Type</th>
-                <th>Balance</th>
-                <th>Status</th>
-            </tr>
-        </thead>
+    <div class="table-scroll">
+        {% if rows %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer Code</th>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Occupation</th>
+                    <th>Branch</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th class="text-center">KYC</th>
+                    <th>Account No.</th>
+                    <th>Type</th>
+                    <th class="text-right">Balance</th>
+                    <th class="text-center">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td class="mono">{{ row.customer_code }}</td>
+                    <td><strong>{{ row.full_name }}</strong></td>
+                    <td>{{ row.gender }}</td>
+                    <td>{{ row.occupation }}</td>
+                    <td>{{ row.branch_name }}</td>
+                    <td class="mono">{{ row.phone }}</td>
+                    <td>{{ row.email }}</td>
 
-        <tbody>
-            {% for row in rows %}
-            <tr>
-                <td>{{ row.customer_code }}</td>
-                <td>{{ row.full_name }}</td>
-                <td>{{ row.gender }}</td>
-                <td>{{ row.occupation }}</td>
-                <td>{{ row.branch_name }}</td>
-                <td>{{ row.phone }}</td>
-                <td>{{ row.email }}</td>
-                <td>{{ row.kyc_status }}</td>
-                <td>{{ row.account_number }}</td>
-                <td>{{ row.account_type }}</td>
-                <td>{{ row.balance }}</td>
-                <td>{{ row.account_status }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+                    <!-- KYC badge -->
+                    <td class="text-center">
+                        {% set kyc = (row.kyc_status or '') | upper %}
+                        <span class="badge badge-{{ 'verified' if kyc == 'VERIFIED' else 'unverified' }}">
+                            {{ row.kyc_status }}
+                        </span>
+                    </td>
+
+                    <td class="mono">{{ row.account_number }}</td>
+                    <td>{{ row.account_type }}</td>
+                    <td class="text-right amount">{{ "{:,.2f}".format(row.balance | float) }}</td>
+
+                    <!-- Account status badge -->
+                    <td class="text-center">
+                        {% set st = (row.account_status or '') | lower %}
+                        <span class="badge badge-{{ st }}">{{ row.account_status }}</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <span class="empty-icon">👥</span>
+            <h3>No customers found</h3>
+            <p>Customer records will appear here once they are added to the database.</p>
+        </div>
+        {% endif %}
+    </div>
 </div>
 
 {% endblock %}

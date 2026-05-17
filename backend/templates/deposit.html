@@ -1,30 +1,73 @@
 {% extends "base.html" %}
+{% block title %}Deposit — Secure Bank DBMS{% endblock %}
 
 {% block content %}
 
-<h1>Deposit Money</h1>
-<p class="subtitle">This form calls stored procedure <strong>sp_deposit_money</strong></p>
+<div class="page-header">
+    <h1>Deposit Money</h1>
+    <p class="subtitle">
+        Executes stored procedure <strong>sp_deposit_money</strong>
+    </p>
+</div>
 
 <form method="POST" class="form-card">
-    <label>Account ID</label>
-    <input type="number" name="account_id" required>
 
-    <label>Amount</label>
-    <input type="number" step="0.01" name="amount" required>
+    <div class="form-group">
+        <label for="account_id">Account ID</label>
+        <input
+            type="number"
+            id="account_id"
+            name="account_id"
+            placeholder="e.g. 1"
+            min="1"
+            required
+        >
+    </div>
 
-    <label>Employee ID</label>
-    <input type="number" name="employee_id" required>
+    <div class="form-group">
+        <label for="amount">Amount</label>
+        <input
+            type="number"
+            id="amount"
+            name="amount"
+            placeholder="e.g. 500.00"
+            step="0.01"
+            min="0.01"
+            required
+        >
+    </div>
 
-    <label>Remarks</label>
-    <input type="text" name="remarks" value="Web deposit test">
+    <div class="form-group">
+        <label for="employee_id">Employee ID</label>
+        <input
+            type="number"
+            id="employee_id"
+            name="employee_id"
+            placeholder="e.g. 3"
+            min="1"
+            required
+        >
+    </div>
 
-    <button type="submit">Deposit</button>
+    <div class="form-group">
+        <label for="remarks">Remarks</label>
+        <input
+            type="text"
+            id="remarks"
+            name="remarks"
+            value="Web deposit test"
+            placeholder="Optional remarks"
+        >
+    </div>
+
+    <button type="submit">💰 &nbsp;Confirm Deposit</button>
+
 </form>
 
 <div class="hint-box">
-    <p><strong>Demo suggestion:</strong></p>
-    <p>Account ID: 1, Amount: 500, Employee ID: 3</p>
-    <p>For fraud trigger test, use Amount: 150000.</p>
+    <p><strong>💡 Demo Suggestion</strong></p>
+    <p>Account ID: <code>1</code> &nbsp;|&nbsp; Amount: <code>500</code> &nbsp;|&nbsp; Employee ID: <code>3</code></p>
+    <p>To trigger the fraud alert (via DB trigger), use Amount: <code>150000</code></p>
 </div>
 
 {% endblock %}
